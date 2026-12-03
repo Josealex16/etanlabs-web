@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://etanlabs.com/sitemap-index.xml

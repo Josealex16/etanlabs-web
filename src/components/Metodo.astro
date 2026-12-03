@@ -1,0 +1,11 @@
+---
+import { metodo } from '../data/site';
+---
+<section class="panel" id="metodo" aria-labelledby="h-metodo">
+  <h2 id="h-metodo">{metodo.titulo}</h2>
+  <ol class="steps">
+    {metodo.pasos.map((p, i) => (
+      <li><span class="num" aria-hidden="true">{i + 1}</span><div><h3>{p.nombre}</h3><small>{p.detalle}</small></div></li>
+    ))}
+  </ol>
+</section>

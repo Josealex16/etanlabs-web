@@ -1,0 +1,15 @@
+---
+import { servicios } from '../data/site';
+---
+<section class="panel" id="servicios" aria-labelledby="h-servicios">
+  <h2 id="h-servicios">{servicios.titulo}</h2>
+  <div class="svc">
+    {servicios.items.map((s) => (
+      <div>
+        <h3>{s.nombre}</h3>
+        <p>{s.descripcion}</p>
+        <p class="ent">Entregables: {s.entregables.join(', ')}.</p>
+      </div>
+    ))}
+  </div>
+</section>

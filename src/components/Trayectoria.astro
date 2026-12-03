@@ -1,0 +1,11 @@
+---
+import { trayectoria } from '../data/site';
+---
+<section class="panel" id="trayectoria" aria-labelledby="h-trayectoria">
+  <h2 id="h-trayectoria" class="sr-only">{trayectoria.titulo}</h2>
+  <div class="stats">
+    {trayectoria.cifras.map((c) => (
+      <div>{c.prefijo && <i>{c.prefijo}</i>}<span class="big">{c.valor}</span><span class="t">{c.texto}</span></div>
+    ))}
+  </div>
+</section>

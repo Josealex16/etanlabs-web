@@ -1,0 +1,7 @@
+body{overflow:auto}
+.nf{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,10vw,156px)}
+.nf-box{display:flex;flex-direction:column;align-items:flex-start;padding:120px 0 80px}
+.code{font-family:var(--display);font-weight:800;font-size:clamp(88px,16vw,220px);line-height:.85;letter-spacing:-.03em;color:var(--acento);font-variation-settings:'wdth' 100,'opsz' 96;margin-bottom:.1em}
+.nf h1{max-width:12em}
+.nf .lead{margin-top:1.2em;max-width:28em;color:var(--tinta);opacity:.86;font-size:clamp(16px,1.25vw,19px)}
+.nf .logo{z-index:2}

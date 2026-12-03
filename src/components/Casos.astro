@@ -1,0 +1,20 @@
+---
+import { casos } from '../data/site';
+---
+<section class="panel" id="casos" aria-labelledby="h-casos">
+  <h2 id="h-casos" class="sr-only">{casos.titulo}</h2>
+  <div class="casos" id="casoBox">
+    {casos.items.map((c, i) => (
+      <article class={i === 0 ? 'caso on' : 'caso'}>
+        <h3 class="name">{c.nombre}</h3>
+        <div class="sector">{c.sector}</div>
+        <div class="big">{c.cifra}</div>
+        <div class="cap">{c.resultado}</div>
+        <p class="did">{c.hizo}</p>
+      </article>
+    ))}
+  </div>
+  <div class="idx" id="cIdx" aria-hidden="true">
+    {casos.items.map((c, i) => <span class={i === 0 ? 'on' : undefined}>{c.nombre}</span>)}
+  </div>
+</section>

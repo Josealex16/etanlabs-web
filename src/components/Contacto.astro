@@ -1,0 +1,12 @@
+---
+import { contacto, whatsapp, site } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+<section class="panel" id="contacto" aria-labelledby="h-contacto">
+  <h2 id="h-contacto">{contacto.titular}</h2>
+  <a class="wa-big" href={whatsapp.url} target="_blank" rel="noopener" aria-label={whatsapp.label(`${contacto.accion} ${whatsapp.display}`)}>
+    <WhatsAppIcon />
+    <span><b>{contacto.accion}</b><small>{whatsapp.display}</small></span>
+  </a>
+  <footer class="foot">{site.domain}</footer>
+</section>

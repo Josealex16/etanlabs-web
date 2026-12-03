@@ -1,0 +1,14 @@
+---
+import { preguntas } from '../data/site';
+---
+<section class="panel faq-panel" id="preguntas" aria-labelledby="h-preguntas">
+  <h2 id="h-preguntas">{preguntas.titulo}</h2>
+  <div class="faq">
+    {preguntas.items.map((q) => (
+      <details>
+        <summary>{q.pregunta}</summary>
+        <p>{q.respuesta}</p>
+      </details>
+    ))}
+  </div>
+</section>

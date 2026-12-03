@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Dial from '../components/Dial.astro';
+import Tesis from '../components/Tesis.astro';
+import Servicios from '../components/Servicios.astro';
+import Casos from '../components/Casos.astro';
+import Metodo from '../components/Metodo.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Contacto from '../components/Contacto.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { whatsapp } from '../data/site';
+import '../styles/orbita.css';
+---
+<Base jsonld scenes>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div id="scroller" tabindex="0">
+    <div id="stage" class="backdrop">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="scrim"></div><div class="vig"></div>
+      <header>
+        <Logo />
+        <ThemeToggle />
+        <Dial />
+      </header>
+      <main id="contenido">
+        <div class="ring" id="ring" tabindex="-1">
+          <Tesis />
+          <Servicios />
+          <Casos />
+          <Metodo />
+          <Trayectoria />
+          <Preguntas />
+          <Contacto />
+        </div>
+      </main>
+      <a class="wa-fix" id="waFix" href={whatsapp.url} target="_blank" rel="noopener" aria-label={whatsapp.label('WhatsApp')}><WhatsAppIcon /><span>WhatsApp</span></a>
+    </div>
+    <div id="track"></div>
+  </div>
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>

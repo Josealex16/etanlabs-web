@@ -1,0 +1,30 @@
+---
+import { scenes } from '../data/site';
+
+// Geometría del dial (idéntica al prototipo, con 7 marcas en lugar de 6).
+const DR = 190, DCX = 24 - DR, DCY = 100, DSTEP = 7.2;
+const rad = (d: number) => (d * Math.PI) / 180;
+const mid = (scenes.length - 1) / 2;
+const a0 = rad(-(mid + 0.4) * DSTEP), a1 = rad((mid + 0.4) * DSTEP);
+const arc = `M${DCX + DR * Math.cos(a0)} ${DCY + DR * Math.sin(a0)} A${DR} ${DR} 0 0 1 ${DCX + DR * Math.cos(a1)} ${DCY + DR * Math.sin(a1)}`;
+const ticks = scenes.map((s, i) => {
+  const a = rad((i - mid) * DSTEP);
+  const x = DCX + DR * Math.cos(a), y = DCY + DR * Math.sin(a);
+  return { s, x, y, deg: (a * 180) / Math.PI };
+});
+---
+<nav class="dial" id="dial" aria-label="Escenas" data-cx={DCX} data-cy={DCY} data-step={DSTEP} data-mid={mid}>
+  <svg viewBox="0 0 92 200" aria-hidden="true" focusable="false">
+    <path d={arc} fill="none" stroke="var(--linea)" stroke-width="1.2"></path>
+    {ticks.map((t) => (
+      <line x1={t.x - 7} y1={t.y} x2={t.x + 1} y2={t.y} stroke="var(--tenue)" stroke-width="1.4" transform={`rotate(${t.deg} ${t.x} ${t.y})`}></line>
+    ))}
+    <g id="dInd">
+      <circle cx={DCX + DR} cy={DCY} r="4.6" fill="var(--acento)"></circle>
+      <circle cx={DCX + DR} cy={DCY} r="9" fill="none" stroke="var(--acento)" stroke-width="1" opacity=".5"></circle>
+    </g>
+  </svg>
+  {ticks.map((t, i) => (
+    <a href={`#${t.s.id}`} data-i={i} style={`top:${t.y}px`} aria-label={`Ir a ${t.s.nav}`}{...(i === 0 ? { 'aria-current': 'true', class: 'on' } : {})}>{t.s.nav}</a>
+  ))}
+</nav>

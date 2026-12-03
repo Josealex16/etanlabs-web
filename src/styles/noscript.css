@@ -1,0 +1,13 @@
+/* Sin JavaScript: las escenas se apilan en vertical y se leen como una página normal. */
+html,body{height:auto!important}
+body{overflow:auto!important}
+#scroller{height:auto!important;overflow:visible!important}
+#track,#gl,.scrim,.vig,.dial,.theme,.wa-fix,.idx{display:none!important}
+#stage{position:static!important;height:auto!important;overflow:visible!important}
+.logo{position:static!important;padding:24px 28px}
+.ring{position:static!important;width:auto!important;max-width:760px;height:auto!important;margin:0 auto;padding:0 24px 48px}
+.panel{position:relative!important;inset:auto!important;opacity:1!important;transform:none!important;filter:none!important;pointer-events:auto!important;padding:56px 0;border-top:1px solid var(--linea)}
+.panel:first-child{border-top:0}
+.casos{display:block!important}
+.caso{opacity:1!important;margin-bottom:36px;grid-area:auto!important}
+.faq{max-height:none!important;overflow:visible!important}

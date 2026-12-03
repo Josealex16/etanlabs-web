@@ -1,0 +1,9 @@
+---
+import { tesis, whatsapp } from '../data/site';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+---
+<section class="panel" id="tesis" aria-labelledby="h-tesis">
+  <h1 id="h-tesis">{tesis.titular}</h1>
+  <p class="lead">{tesis.apoyo}</p>
+  <a class="cta" href={whatsapp.url} target="_blank" rel="noopener" aria-label={whatsapp.label(tesis.accion)}><WhatsAppIcon />{tesis.accion}</a>
+</section>
